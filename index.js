@@ -1,4 +1,6 @@
 const express = require("express");
+const { verifyToken } = require("./middleware/jwtMiddleware");
+const authRoutes = require("./routes/authRoutes");
 const app = express();
 const port = 3000;
 
@@ -18,7 +20,7 @@ app.get("/", (req, res) => {
 });
 
 // create crud items routes
-app.get("/items", (req, res) => {
+app.get("/items", verifyToken ,(req, res) => {
   if (items.length === 0) {
     return res.status(404).json({ message: "No items found" });
   }
@@ -71,6 +73,9 @@ app.get("/items/:id", (req, res) => {
   }
   res.status(200).json(item);
 });
+
+// use routes 
+app.use("/api/auth", authRoutes);
 
 // start server
 app.listen(port, () => {
